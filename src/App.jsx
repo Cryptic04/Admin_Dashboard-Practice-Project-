@@ -8,6 +8,14 @@ function App() {
     const defaultUser = { id: crypto.randomUUID(), name: "Sarah Johnson", email: "sarah@example.com", role: "Editor" };
 
     const [users, setUsers] = useState([defaultAdmin, defaultUser]);
+    const addUser = (name, email, role) => {
+        const newUser = {
+            id: crypto.randomUUID(), name: name, email: email, role: role
+
+        };
+        setUsers(prevUsers => [...prevUsers, newUser]);
+
+    }
     
   
 
@@ -35,7 +43,7 @@ function App() {
               <section className="content-section">
                   <h3>Add New User</h3>
                   <div className="form-placeholder">
-                   <UserForm/>
+                      <UserForm onAddUser={ addUser } />
                   </div>
 
               </section>
