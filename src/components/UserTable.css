@@ -1,0 +1,71 @@
+.user-table-container{
+    width:100%;
+    overflow-x:auto;
+
+}
+.user-table{
+    width:100%;
+    border-collapse:collapse;
+    text-align:left;
+}
+.user-table th,.user-table td{
+    padding:14px;
+    border-bottom:1px solid #eee;
+    font-size:13px;
+}
+    .user-table th{
+        color:#777;
+        font-size:11px;
+        text-transform:uppercase;
+        background-color:#fafafa;
+
+    }
+    .role-badge{
+        padding:5px 9px;
+        border-radius:12px;
+        font-size:11px;
+        font-weight:600;
+    }
+    .role-badge.admin{
+        background-color:#fce4ec;
+        color:#880e4f;
+    }
+    .role-badge.editor{
+        background-color:#e3f2fd;
+        color:#1565c0;
+    }
+    .role-badge.member {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+        }
+    .role-badge.viewer{
+        background-color:#fff3e0;
+        color: #ef6c00;
+    }
+    .action-buttons{
+
+        white-space:nowrap;
+    }
+    .edit-btn,delete-btn{
+        padding:6px 10px;
+        border:none;
+        border-radius:4px;
+        cursor:pointer;
+        margin-right: 6px;
+        font-size:12px;
+
+    }
+    .edit-btn{
+        background-color:#eee;
+        color:#333;
+    }
+.delete-btn {
+    background-color: #fce4ec;
+    color: #ad1745;
+}
+@media (max-width:600px){
+    .user-table th,.user-table td{
+        padding:10px;
+        font-size:12px;
+    }
+}

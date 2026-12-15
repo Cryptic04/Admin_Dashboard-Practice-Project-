@@ -1,5 +1,6 @@
 import { useState } from 'react'
-
+import UserForm from './components/UserForm.jsx'
+import UsersTable from './components/UserTable.jsx'
 
 function App() {
   
@@ -28,7 +29,7 @@ function App() {
               <section className="content-section">
                   <h3>Add New User</h3>
                   <div className="form-placeholder">
-                    <p>User form will go here</p>
+                   <UserForm/>
                   </div>
 
               </section>
@@ -40,7 +41,7 @@ function App() {
                       <span>Showing 6 of 6</span>
                   </div>
                   <div className="table-placeholder">
-                      <p>User Table will go here</p>
+                     <UsersTable/>
                   </div>
 
               </section>

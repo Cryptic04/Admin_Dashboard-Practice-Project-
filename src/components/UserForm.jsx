@@ -1,3 +1,4 @@
+import "./UserForm.css"
 function UserForm() {
   return (
       <>
@@ -21,7 +22,10 @@ function UserForm() {
                       <option value="Viewer">Viewer</option>
                   </select>
               </div>
+              <button type="button" className="add-user-btn">+ Add User</button>
           </div>
+
+         
 
       </>
   );
