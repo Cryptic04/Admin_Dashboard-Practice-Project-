@@ -1,23 +1,37 @@
 import {useState } from 'react'
 import "./UserForm.css"
-function UserForm({onAddUser })//A function from App.jsx
+function UserForm({onAddUser,editingUser,onUpdateUser })//A function from App.jsx
 {
 
-    const [name, setName] = useState("");
-    const [email, setEmail] = useState("");
-    const [role, setRole] = useState("Member")
+    const [name, setName] = useState(editingUser?.name ?? "");
+    const [email, setEmail] = useState(editingUser?.email ?? "");
+    const [role, setRole] = useState(editingUser?.role ?? "Member");
+    
+
+
     const handleSubmit = () => {
         if (!name.trim() || !email.trim())
         {
             alert("Please fill in all the field");
             return;
         }
-        onAddUser(name, email, role);
+        if (editingUser) {
+
+            const updateUser = {
+                ...editingUser,
+                name: name,
+                email: email,
+                role: role
+            };
+            onUpdateUser(updateUser);
+        }else
+            onAddUser(name, email, role);
+
         setName("");
         setEmail("");
         setRole("Member")
     }
-
+    
 
   return (
       <>

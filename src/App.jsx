@@ -7,15 +7,30 @@ function App() {
     const defaultAdmin = { id: crypto.randomUUID(), name: "Admin", email: "admin@example.com", role: "Admin" };
     const defaultUser = { id: crypto.randomUUID(), name: "Sarah Johnson", email: "sarah@example.com", role: "Editor" };
 
-    const [users, setUsers] = useState([defaultAdmin, defaultUser]);
+    const [users, setUser] = useState([defaultAdmin, defaultUser]);
+    const [existingUser, setExistingUser] = useState(null);
     const addUser = (name, email, role) => {
         const newUser = {
             id: crypto.randomUUID(), name: name, email: email, role: role
 
         };
-        setUsers(prevUsers => [...prevUsers, newUser]);
+        setUser(prevUsers => [...prevUsers, newUser]);
 
     }
+    const deleteUser = (id) => {
+
+        setUser(prevUsers => prevUsers.filter(u => u.id !== id));
+    }
+
+    const updateUser = (updatedUser) => {
+        setUser(prevUser => prevUser.map(u => u.id === updatedUser.id ? updatedUser : u));
+        setExistingUser(null);
+    }
+
+    const editUser = (user) => {
+
+        setExistingUser(user);
+    }//Select the user we supposse to edit
     
   
 
@@ -43,7 +58,7 @@ function App() {
               <section className="content-section">
                   <h3>Add New User</h3>
                   <div className="form-placeholder">
-                      <UserForm onAddUser={ addUser } />
+                      <UserForm key={existingUser?.id ?? "new" } onAddUser={addUser} editingUser={existingUser} onUpdateUser={updateUser} />
                   </div>
 
               </section>
@@ -55,7 +70,7 @@ function App() {
                       <span>Showing {users.length} of {users.length }</span>
                   </div>
                   <div className="table-placeholder">
-                      <UsersTable users={ users } />
+                      <UsersTable users={users} onDeleteUser={deleteUser} onEditUser={editUser} />
                   </div>
 
               </section>

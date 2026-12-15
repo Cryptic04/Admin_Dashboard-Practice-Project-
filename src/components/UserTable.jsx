@@ -1,6 +1,6 @@
 import './UserTable.css'
 
-function UserTable({users }) {
+function UserTable({users,onDeleteUser,onEditUser }) {
 
     
     const userData = users.map(u =>
@@ -12,8 +12,8 @@ function UserTable({users }) {
         <td className="action-buttons">
             {u.role.toLowerCase() !== "admin" && (
                 <>
-                    <button className="edit-btn">Edit</button>
-                    <button className="delete-btn">Delete</button>
+                    <button className="edit-btn" onClick={()=>onEditUser(u) } >Edit</button>
+                    <button className="delete-btn" onClick={()=>onDeleteUser(u.id)} >Delete</button>
                 </>
             )
             }
