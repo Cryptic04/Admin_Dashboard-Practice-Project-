@@ -1,0 +1,2 @@
+C:\Users\selek\source\repos\ReactProjectsTemplate\obj\Debug\reactprojectstemplate.esproj.CoreCompileInputs.cache
+C:\Users\selek\source\repos\My React Projects\Admin_Dashboard(Practice Project)\obj\Debug\reactprojectstemplate.esproj.CoreCompileInputs.cache

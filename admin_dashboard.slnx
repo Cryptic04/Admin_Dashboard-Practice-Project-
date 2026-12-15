@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="admin_dashboard.esproj">
+    <Build />
+    <Deploy />
+  </Project>
+</Solution>
