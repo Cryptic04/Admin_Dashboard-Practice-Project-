@@ -2,7 +2,13 @@ import { useState } from 'react'
 import UserForm from './components/UserForm.jsx'
 import UsersTable from './components/UserTable.jsx'
 
+
 function App() {
+    const defaultAdmin = { id: crypto.randomUUID(), name: "Admin", email: "admin@example.com", role: "Admin" };
+    const defaultUser = { id: crypto.randomUUID(), name: "Sarah Johnson", email: "sarah@example.com", role: "Editor" };
+
+    const [users, setUsers] = useState([defaultAdmin, defaultUser]);
+    
   
 
   return (
@@ -19,7 +25,7 @@ function App() {
                   </div>
                   <div className="user-counter">
                       <span>Total  Users</span>
-                      <h2>6</h2>
+                      <h2>{users.length}</h2>
 
                   </div>
 
@@ -38,10 +44,10 @@ function App() {
                   
                   <div className="section-header">
                       <h3>Existing Users</h3>
-                      <span>Showing 6 of 6</span>
+                      <span>Showing {users.length} of {users.length }</span>
                   </div>
                   <div className="table-placeholder">
-                     <UsersTable/>
+                      <UsersTable users={ users } />
                   </div>
 
               </section>

@@ -1,10 +1,8 @@
 import './UserTable.css'
 
-function UserTable() {
+function UserTable({users }) {
 
-    const users = [{ id: 1, name: "John Smith", email: "john@example.com", role: "Admin" },
-    { id: 2, name: "Sarah Johnson", email: "sarah@example.com", role: "Editor" },
-    { id: 3, name: "David Wilson", email: "david@example.com", role: "member" }];
+    
     const userData = users.map(u =>
     (<tr key={u.id}>
         <td>{u.name}</td>
