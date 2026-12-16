@@ -35,7 +35,15 @@ function UserTable({users,onDeleteUser,onEditUser }) {
                       </tr>
                   </thead>
                   <tbody>
-                      {userData}
+                      {users.length > 0 ? (userData) : (
+                          <tr>
+                              <td colSpan="4" className="no-results">No Users Found</td>
+                          </tr>
+                      
+                      
+                      )
+                          
+                      }
                   </tbody>
               </table>
 

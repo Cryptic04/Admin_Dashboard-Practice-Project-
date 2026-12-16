@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import UserForm from './components/UserForm.jsx'
 import UsersTable from './components/UserTable.jsx'
+import SearchBar from './components/SearchBar.jsx'
 
 
 function App() {
@@ -9,6 +10,9 @@ function App() {
 
     const [users, setUser] = useState([defaultAdmin, defaultUser]);
     const [existingUser, setExistingUser] = useState(null);
+    const [searchTerm, setsearchTerm] = useState("");
+
+
     const addUser = (name, email, role) => {
         const newUser = {
             id: crypto.randomUUID(), name: name, email: email, role: role
@@ -31,7 +35,8 @@ function App() {
 
         setExistingUser(user);
     }//Select the user we supposse to edit
-    
+    const filteredUsers = users.filter(u => u.name.toLowerCase().includes(searchTerm.toLowerCase) ||
+        u.email.toLowerCase().includes(searchTerm.toLowerCase()) || u.role.toLowerCase().includes(searchTerm.toLowerCase()));
   
 
   return (
@@ -67,10 +72,13 @@ function App() {
                   
                   <div className="section-header">
                       <h3>Existing Users</h3>
-                      <span>Showing {users.length} of {users.length }</span>
+                      <span>Showing {filteredUsers.length} of {users.length }</span>
                   </div>
+                  
                   <div className="table-placeholder">
-                      <UsersTable users={users} onDeleteUser={deleteUser} onEditUser={editUser} />
+                      <SearchBar searchTerm={searchTerm} onSearchChange={setsearchTerm } />
+
+                      <UsersTable users={filteredUsers} onDeleteUser={deleteUser} onEditUser={editUser} />
                   </div>
 
               </section>

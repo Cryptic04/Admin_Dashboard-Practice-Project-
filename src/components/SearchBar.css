@@ -1,0 +1,20 @@
+.search-container{
+    margin-bottom:20px;
+}
+.search-container input{
+    width:100%;
+    padding:12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size:14px;
+    outline: none;
+    transition : border-color 0.2s;
+}
+    .search-container input:focus {
+        border-color:#800020;
+    }
+    .no-results{
+        text-align:center;
+        padding:25px;
+        color:#777;
+    }

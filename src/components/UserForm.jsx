@@ -55,7 +55,7 @@ function UserForm({onAddUser,editingUser,onUpdateUser })//A function from App.js
                       <option value="Viewer">Viewer</option>
                   </select>
               </div>
-              <button type="button" className="add-user-btn" onClick={handleSubmit } >+ Add User</button>
+              <button type="button" className="add-user-btn" onClick={handleSubmit} >{editingUser ? "Edit User":"+ Add New User"}</button>
           </div>
 
          
