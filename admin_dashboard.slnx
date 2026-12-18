@@ -1,4 +1,5 @@
 <Solution>
+  <Project Path="../UserManagement/UserManagement.csproj" Id="f6975094-7432-40a4-ae82-baccf6bfb192" />
   <Project Path="admin_dashboard.esproj">
     <Build />
     <Deploy />

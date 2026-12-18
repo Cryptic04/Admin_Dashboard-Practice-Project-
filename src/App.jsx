@@ -2,7 +2,7 @@ import { useState } from 'react'
 import UserForm from './components/UserForm.jsx'
 import UsersTable from './components/UserTable.jsx'
 import SearchBar from './components/SearchBar.jsx'
-
+import Swal from 'sweetalert2'
 
 function App() {
     const defaultAdmin = { id: crypto.randomUUID(), name: "Admin", email: "admin@example.com", role: "Admin" };
@@ -19,16 +19,56 @@ function App() {
 
         };
         setUser(prevUsers => [...prevUsers, newUser]);
+        Swal.fire({
+            icon: "success",
+            title: "User Added",
+            text: "The User has been added successfully",
+            timer: 2000,
+            showConfirmButton: false
+
+        });
 
     }
     const deleteUser = (id) => {
+        
+        Swal.fire({
+            icon: "warning",
+            title: "Are you sure",
+            text: "You won't be able to recover this user!",
 
-        setUser(prevUsers => prevUsers.filter(u => u.id !== id));
+            showCancelButton: true,
+            confirmButtonColor: "#d33", cancelButtonColor: "#3085d6", confirmButtonText: "Yes, delete it!"
+
+        }).then((result) => {
+            if (result.isConfirmed) {
+                setUser(prevUsers => prevUsers.filter(u => u.id !== id));
+                if (existingUser?.id === id) {
+                    setExistingUser(null);
+                }
+                Swal.fire({
+                    icon: "success",
+                    title: "Deleted",
+                    text: "The User has been deleted successfully",
+                    timer: 2000,
+                    showConfirmButton: false
+
+                });
+            }
+        });
+
     }
 
     const updateUser = (updatedUser) => {
         setUser(prevUser => prevUser.map(u => u.id === updatedUser.id ? updatedUser : u));
         setExistingUser(null);
+        Swal.fire({
+            icon: "success",
+            title: "User Updated",
+            text: "The User has been updated successfully",
+            timer: 2000,
+            showConfirmButton: false
+
+        })
     }
 
     const editUser = (user) => {
@@ -37,6 +77,9 @@ function App() {
     }//Select the user we supposse to edit
     const filteredUsers = users.filter(u => u.name.toLowerCase().includes(searchTerm.toLowerCase) ||
         u.email.toLowerCase().includes(searchTerm.toLowerCase()) || u.role.toLowerCase().includes(searchTerm.toLowerCase()));
+    const cancelEdit = () => {
+        setExistingUser(null);
+    }
   
 
   return (
@@ -63,7 +106,7 @@ function App() {
               <section className="content-section">
                   <h3>Add New User</h3>
                   <div className="form-placeholder">
-                      <UserForm key={existingUser?.id ?? "new" } onAddUser={addUser} editingUser={existingUser} onUpdateUser={updateUser} />
+                      <UserForm key={existingUser?.id ?? "new"} onAddUser={addUser} editingUser={existingUser} onUpdateUser={updateUser} users={users} onCancelEdit={cancelEdit } />
                   </div>
 
               </section>
