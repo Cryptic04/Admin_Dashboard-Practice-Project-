@@ -271,7 +271,7 @@ Screenshots demonstrating the application's functionality will be available here
 
 ### Login Page
 
-![Login Page](docs/screenshots/login.png)
+![Login Page](docs/screenshots/Login.png)
 
 ### User Dashboard
 
