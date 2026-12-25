@@ -1,0 +1,118 @@
+
+/* ==============================
+   LOGIN PAGE
+============================== */
+
+.login-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #f4f6fa;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+/* Login Card */
+
+.login-form {
+    width: 100%;
+    max-width: 420px;
+    background-color: white;
+    padding: 40px;
+    border-radius: 14px;
+    border: 1px solid #e8ebf0;
+    box-shadow: 0 8px 30px rgba(30, 45, 70, 0.08);
+    box-sizing: border-box;
+}
+
+    .login-form h2 {
+        color: #17243a;
+        font-size: 26px;
+        margin: 0 0 8px;
+        text-align: center;
+    }
+
+    .login-form > p {
+        color: #7b8494;
+        font-size: 14px;
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    /* Input Groups */
+
+    .login-form > div {
+        display: flex;
+        flex-direction: column;
+        margin-bottom: 20px;
+        gap: 8px;
+    }
+
+    .login-form label {
+        color: #344054;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .login-form input {
+        width: 100%;
+        padding: 12px 14px;
+        border: 1px solid #dce1e9;
+        border-radius: 7px;
+        font-size: 14px;
+        outline: none;
+        box-sizing: border-box;
+        transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+        .login-form input:focus {
+            border-color: #8b1538;
+            box-shadow: 0 0 0 3px rgba(139, 21, 56, 0.1);
+        }
+
+    /* Login Button */
+
+    .login-form button {
+        width: 100%;
+        padding: 13px;
+        margin-top: 8px;
+        background-color: #8b1538;
+        color: white;
+        border: none;
+        border-radius: 7px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.2s;
+    }
+
+        .login-form button:hover:not(:disabled) {
+            background-color: #6d102c;
+        }
+
+        .login-form button:disabled {
+            background-color: #b77b8d;
+            cursor: not-allowed;
+        }
+
+    /* Error Message */
+
+    .login-form .login-error {
+        background-color: #fff0f0;
+        color: #c62828;
+        border: 1px solid #ffcdd2;
+        border-radius: 6px;
+        padding: 10px;
+        font-size: 13px;
+        text-align: left;
+        margin-bottom: 20px;
+    }
+
+/* Responsive */
+
+@media (max-width: 480px) {
+    .login-form {
+        padding: 28px 22px;
+    }
+}

@@ -1,82 +1,204 @@
-import { useState } from 'react'
+import { useState,useEffect } from 'react'
 import UserForm from './components/UserForm.jsx'
 import UsersTable from './components/UserTable.jsx'
 import SearchBar from './components/SearchBar.jsx'
 import Swal from 'sweetalert2'
+import Login from "./components/Login.jsx"
+import { useAuth } from "./context/AuthContext.jsx"
+import './App.css'
+import api from './services/api.js'
+import ChangePassword from "./components/ChangePassword";
+
 
 function App() {
-    const defaultAdmin = { id: crypto.randomUUID(), name: "Admin", email: "admin@example.com", role: "Admin" };
-    const defaultUser = { id: crypto.randomUUID(), name: "Sarah Johnson", email: "sarah@example.com", role: "Editor" };
+    //Login page
 
-    const [users, setUser] = useState([defaultAdmin, defaultUser]);
+    const { isAuthenticated, user, logout } = useAuth();
+
+    const [users, setUser] = useState([]);
+    const [loading, setLoading] = useState(false);
+    const [loadError, setLoadError] = useState("");
     const [existingUser, setExistingUser] = useState(null);
     const [searchTerm, setsearchTerm] = useState("");
 
+    //here am trying to fetch users
+    useEffect(
+        () => {
+            if (!isAuthenticated) return;
+            async function fetchUsers() {
+                setLoading(true);
+                setLoadError("");
+                try {
+                    const response = await api.get("/Users");
 
-    const addUser = (name, email, role) => {
-        const newUser = {
-            id: crypto.randomUUID(), name: name, email: email, role: role
+                    const apiUsers = response.data.map(user => ({
+                        id: user.id,
+                        name: user.fullName,
+                        email: user.email,
+                        role: user.role
+                    }));
 
-        };
-        setUser(prevUsers => [...prevUsers, newUser]);
-        Swal.fire({
-            icon: "success",
-            title: "User Added",
-            text: "The User has been added successfully",
-            timer: 2000,
-            showConfirmButton: false
-
-        });
-
-    }
-    const deleteUser = (id) => {
-        
-        Swal.fire({
-            icon: "warning",
-            title: "Are you sure",
-            text: "You won't be able to recover this user!",
-
-            showCancelButton: true,
-            confirmButtonColor: "#d33", cancelButtonColor: "#3085d6", confirmButtonText: "Yes, delete it!"
-
-        }).then((result) => {
-            if (result.isConfirmed) {
-                setUser(prevUsers => prevUsers.filter(u => u.id !== id));
-                if (existingUser?.id === id) {
-                    setExistingUser(null);
+                    setUser(apiUsers);
                 }
-                Swal.fire({
-                    icon: "success",
-                    title: "Deleted",
-                    text: "The User has been deleted successfully",
-                    timer: 2000,
-                    showConfirmButton: false
-
-                });
+                catch (error) {
+                    setLoadError(
+                        error.response?.data?.message ||
+                        "Unable to load users from the server."
+                    );
+                }
+                finally {
+                    setLoading(false);
+                }
+                
             }
-        });
+            fetchUsers();
+        },[isAuthenticated]
+    );
 
+    if (!isAuthenticated) {
+        return <Login />;
+    }
+    if (user.mustChangePassword) {
+        return <ChangePassword />;
     }
 
-    const updateUser = (updatedUser) => {
-        setUser(prevUser => prevUser.map(u => u.id === updatedUser.id ? updatedUser : u));
-        setExistingUser(null);
-        Swal.fire({
-            icon: "success",
-            title: "User Updated",
-            text: "The User has been updated successfully",
-            timer: 2000,
-            showConfirmButton: false
+    const addUser = async (name, email, role) => {
+        try {
+            const response = await api.post("/Users",
+                {
+                    fullName: name,
+                    email: email,
+                    role: role
 
-        })
+                }
+            );
+            console.log("Create User Response:", response.data);
+            const createdUser = response.data.user;
+            const newUser = {
+                id: createdUser.id,
+               
+                name: createdUser.fullName,
+                email: createdUser.email,
+                role: createdUser.role
+
+            };
+            setUser(prevUsers => [...prevUsers, newUser]);
+            Swal.fire({
+                icon: "success",
+                title: "User Added",
+                text: `Temporary password : ${response.data.temporaryPassword}`,
+
+                confirmButtonText: "OK"
+
+            });
+            return true;
+
+        } catch (error)
+        {
+            console.error("Add User Error:", error);
+
+            Swal.fire({
+                icon: "error",
+                title: "Could Not Add User",
+                text: error.response?.data?.message ||
+                    "Something went wrong while adding the user."
+            });
+
+            return false;
+        }
+       
+
+    }
+    const deleteUser = async (id) => {
+
+        const result = await Swal.fire({
+            icon: "warning",
+            title: "Are you sure?",
+            text: "You won't be able to recover this user!",
+            showCancelButton: true,
+            confirmButtonColor: "#d33",
+            cancelButtonColor: "#3085d6",
+            confirmButtonText: "Yes, delete it!"
+        });
+
+        if (!result.isConfirmed) {
+            return;
+        }
+
+        try {
+            await api.delete(`/Users/${id}`);
+
+            setUser(prevUsers =>
+                prevUsers.filter(user => user.id !== id)
+            );
+
+            if (existingUser?.id === id) {
+                setExistingUser(null);
+            }
+
+            Swal.fire({
+                icon: "success",
+                title: "Deleted",
+                text: "The user has been deleted successfully.",
+                timer: 2000,
+                showConfirmButton: false
+            });
+        }
+        catch (error) {
+            console.error("Delete User Error:", error);
+
+            Swal.fire({
+                icon: "error",
+                title: "Could Not Delete User",
+                text: error.response?.data?.message ||
+                    "Something went wrong while deleting the user."
+            });
+        }
+    };
+
+    const updateUser = async (updatedUser) => {
+        try {
+            await api.put(`/Users/${updatedUser.id}`, {
+                fullName: updatedUser.name,
+                email: updatedUser.email,
+                role:updatedUser.role
+            });
+            setUser(prevUser => prevUser.map(u => u.id === updatedUser.id ? updatedUser : u));
+            setExistingUser(null);
+            Swal.fire({
+                icon: "success",
+                title: "User Updated",
+                text: "The User has been updated successfully",
+                timer: 2000,
+                showConfirmButton: false
+
+            });
+            return true;
+        }
+        catch (error) {
+            console.error("Update User Error:", error);
+
+            Swal.fire({
+                icon: "error",
+                title: "Could Not Update User",
+                text: error.response?.data?.message ||
+                    "Something went wrong while updating the user."
+            });
+
+            return false;
+        }
+        
     }
 
     const editUser = (user) => {
 
         setExistingUser(user);
     }//Select the user we supposse to edit
-    const filteredUsers = users.filter(u => u.name.toLowerCase().includes(searchTerm.toLowerCase) ||
-        u.email.toLowerCase().includes(searchTerm.toLowerCase()) || u.role.toLowerCase().includes(searchTerm.toLowerCase()));
+    const filteredUsers = users.filter(u =>
+        u.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        u.email.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        u.role.toLowerCase().includes(searchTerm.toLowerCase())
+    );
     const cancelEdit = () => {
         setExistingUser(null);
     }
@@ -99,6 +221,14 @@ function App() {
                       <h2>{users.length}</h2>
 
                   </div>
+                  <div>
+                      <span>Welcome, {user.fullName}</span>
+                      <span>{user.role}</span>
+
+                      <button onClick={logout}>
+                          Logout
+                      </button>
+                  </div>
 
               </header>
 
@@ -120,8 +250,8 @@ function App() {
                   
                   <div className="table-placeholder">
                       <SearchBar searchTerm={searchTerm} onSearchChange={setsearchTerm } />
-
-                      <UsersTable users={filteredUsers} onDeleteUser={deleteUser} onEditUser={editUser} />
+                      {loading ? (<p>loading users....</p>) : loadError ? (<p className="error-message">{loadError}</p>) : (
+                          <UsersTable users={filteredUsers} onDeleteUser={deleteUser} onEditUser={editUser} />)}
                   </div>
 
               </section>

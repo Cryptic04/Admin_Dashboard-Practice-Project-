@@ -1,53 +1,93 @@
-.user-form{
-    display:grid;
-    grid-template-columns: 1fr 1fr 1fr auto;
-    gap:15px;
-    align-items:end;
+.user-form {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) auto auto;
+    gap: 15px;
+    align-items: end;
 }
-.form-group{
-    display:flex;
-    flex-direction:column;
-    gap:7px;
-}
-.form-group label{
-    font-size:12px;
-    font-weight:600;
-    text-transform:uppercase;
 
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
 }
-.form-group input,.form-group select{
-    width:100%;
-    padding:10px;
-    border: 1px solid #ddd;
-    border-radius:4px;
-    outline:none;
-    font-size:13px;
-    background-color:white;
 
-}
-    .form-group input:focus, .form-group select:focus {
-        border-color: #8b1538;
+    .form-group label {
+        color: #475467;
+        font-size: 12px;
+        font-weight: 600;
     }
+
+    .form-group input,
+    .form-group select {
+        width: 100%;
+        min-width: 0;
+        padding: 11px 12px;
+        border: 1px solid #e1e5eb;
+        border-radius: 7px;
+        background-color: #ffffff;
+        color: #344054;
+        font-size: 13px;
+        outline: none;
+        transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #8b1538;
+            box-shadow: 0 0 0 3px rgba(139, 21, 56, 0.08);
+        }
+
+.add-user-btn,
+.cancel-btn {
+    min-height: 39px;
+    padding: 10px 16px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
 .add-user-btn {
+    border: 1px solid #8b1538;
     background-color: #8b1538;
-    color: white;
-    border: none;
-    padding:11px 18px;
-    border-radius:4px;
-    cursor:pointer;
-    font-size:13px;
-    white-space:nowrap;
-}
-.add-user-btn:hover{
-    background-color:#6d102c;
+    color: #ffffff;
 }
 
-/*Responsive Form*/
-@media (max-width:768px){
-    .user-form{
-        grid-template-columns:1fr;
+    .add-user-btn:hover {
+        background-color: #6d102c;
     }
-    .add-user-btn{
-        width:100%;
+
+.cancel-btn {
+    border: 1px solid #e1e5eb;
+    background-color: #ffffff;
+    color: #475467;
+}
+
+    .cancel-btn:hover {
+        background-color: #f4f6f9;
+    }
+
+.error-message {
+    margin: 0;
+    color: #d92d20;
+    font-size: 11px;
+}
+
+@media (max-width: 1000px) {
+    .user-form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .add-user-btn,
+    .cancel-btn {
+        width: 100%;
+    }
+}
+
+@media (max-width: 600px) {
+    .user-form {
+        grid-template-columns: 1fr;
     }
 }

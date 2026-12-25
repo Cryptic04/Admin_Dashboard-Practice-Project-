@@ -1,20 +1,24 @@
-.search-container{
-    margin-bottom:20px;
+.search-container {
+    margin-bottom: 20px;
 }
-.search-container input{
-    width:100%;
-    padding:12px 15px;
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    font-size:14px;
-    outline: none;
-    transition : border-color 0.2s;
-}
-    .search-container input:focus {
-        border-color:#800020;
+
+    .search-container input {
+        width: 100%;
+        padding: 13px 16px;
+        border: 1px solid #e1e5eb;
+        border-radius: 8px;
+        background-color: #ffffff;
+        color: #344054;
+        font-size: 13px;
+        outline: none;
+        transition: border-color 0.2s, box-shadow 0.2s;
     }
-    .no-results{
-        text-align:center;
-        padding:25px;
-        color:#777;
-    }
+
+        .search-container input::placeholder {
+            color: #a0a9b4;
+        }
+
+        .search-container input:focus {
+            border-color: #8b1538;
+            box-shadow: 0 0 0 3px rgba(139, 21, 56, 0.08);
+        }
